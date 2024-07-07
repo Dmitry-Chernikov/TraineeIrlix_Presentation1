@@ -9,24 +9,22 @@ import org.springframework.stereotype.Component;
 @Configuration
 //@ComponentScan(basePackages = "com.irlix") //чтобы найти любой @Component аннотированные классы
 public class AppConfig {
-    @Bean("myTestBean")
-    @Scope("prototype")
-    public TestBean testBean() {
-        return new TestBean();
+    //@Bean("myTestBean")
+    //@Scope("prototype")
+
+    @Bean
+    public Frog animalFrog(){ //Лягушка
+        return new Frog();
     }
 
     @Bean
-    public SpongeBob spongeBob() {
-        return new SpongeBob("Sponge bob", 14);
+    public Goat animalGoat(){ //Козел
+        return new Goat();
     }
 
     @Bean
-    public Patrick patrick() {
-        return new Patrick("Patrick", 20);
+    public Goose animalGoogle(){ //Гусь
+        return new Goose();
     }
 
-    @Bean
-    public Squidward squidward() {
-        return new Squidward("Squidward", 50);
-    }
 }

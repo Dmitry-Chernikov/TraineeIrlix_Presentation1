@@ -3,11 +3,6 @@ package com.irlix.app;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
-/**
- * Hello world!
- *
- */
-
 //@SpringBootApplication
 public class App
 {
@@ -34,13 +29,21 @@ public class App
         ctx.scan("com.irlix"); //чтобы найти любой @Component аннотированные класс
         ctx.refresh();
 
-        Patrick patrick = ctx.getBean(Patrick.class);
-        SpongeBob spongeBob = ctx.getBean(SpongeBob.class);
-        Squidward squidward  = ctx.getBean(Squidward.class);
+        Hunter hunter = new Hunter();
 
-        System.out.println("Name: " + patrick.getName() + " age: " + patrick.getAge());
-        System.out.println("Name: "  + spongeBob.getName()  +  " age: "  + spongeBob.getAge());
-        System.out.println("Name: "  + squidward.getName()  +  " age: "  + squidward.getAge());
+        Frog frog= ctx.getBean(Frog.class);
+        hunter.setCurrentAnimal(frog);
+        hunter.killAnimal();
+        hunter.getCurrentAnimal().sayBeforeDeath();
 
+        Goat goat= ctx.getBean(Goat.class);
+        hunter.setCurrentAnimal(goat);
+        hunter.killAnimal();
+        hunter.getCurrentAnimal().sayBeforeDeath();
+
+        Goose goose= ctx.getBean(Goose.class);
+        hunter.setCurrentAnimal(goose);
+        hunter.killAnimal();
+        hunter.getCurrentAnimal().sayBeforeDeath();
     }
 }
