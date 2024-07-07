@@ -38,9 +38,13 @@ public class App
         SpongeBob spongeBob = ctx.getBean(SpongeBob.class);
         Squidward squidward  = ctx.getBean(Squidward.class);
 
-        System.out.println("Name: " + patrick.getName() + " age: " + patrick.getAge());
-        System.out.println("Name: "  + spongeBob.getName()  +  " age: "  + spongeBob.getAge());
-        System.out.println("Name: "  + squidward.getName()  +  " age: "  + squidward.getAge());
+        //System.out.println("Name: " + patrick.getName() + " age: " + patrick.getAge());
+        //System.out.println("Name: "  + spongeBob.getName()  +  " age: "  + spongeBob.getAge());
+        //System.out.println("Name: "  + squidward.getName()  +  " age: "  + squidward.getAge());
+
+        System.out.println(patrick);
+        System.out.println(spongeBob);
+        System.out.println(squidward);
 
     }
 }
