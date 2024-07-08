@@ -13,21 +13,19 @@ public class App
     {
         AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
 
-        Hunter hunter = ctx.getBean("hunter", Hunter.class);
+        Fridge fridge = ctx.getBean("fridge", Fridge.class);
 
-        Animal frog= ctx.getBean("frog", Animal.class);
-        hunter.setCurrentAnimal(frog);
-        hunter.killAnimal();
-        hunter.getCurrentAnimal().sayBeforeDeath();
+        Product milk = ctx.getBean("milk", Product.class);
+        Product kefir = ctx.getBean("kefir", Product.class);
+        Product oil  = ctx.getBean("sunflower_oil", Product.class);
+        Product cucumber= ctx.getBean("cucumber", Product.class);
 
-        Animal goat= ctx.getBean("goat", Animal.class);
-        hunter.setCurrentAnimal(goat);
-        hunter.killAnimal();
-        hunter.getCurrentAnimal().sayBeforeDeath();
+        fridge.addProduct(milk);
+        fridge.addProduct(kefir);
+        fridge.addProduct(oil);
+        fridge.addProduct(cucumber);
 
-        Animal goose= ctx.getBean("goose", Animal.class);
-        hunter.setCurrentAnimal(goose);
-        hunter.killAnimal();
-        hunter.getCurrentAnimal().sayBeforeDeath();
+        fridge.lookFridge();
+
     }
 }
