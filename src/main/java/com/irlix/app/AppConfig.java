@@ -9,19 +9,23 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class AppConfig {
 
-    @Bean("Frog")
+    @Bean("frog")
     public Animal animalFrog(){ //Лягушка
         return new Frog();
     }
 
-    @Bean("Goat")
+    @Bean("goat")
     public Animal animalGoat(){ //Козел
         return new Goat();
     }
 
-    @Bean("Goose")
+    @Bean("goose")
     public Animal animalGoose(){ //Гусь
         return new Goose();
     }
 
+    @Bean("hunter")
+    public Hunter hummanHunter() {  //Охотник
+        return new Hunter();
+    }
 }
