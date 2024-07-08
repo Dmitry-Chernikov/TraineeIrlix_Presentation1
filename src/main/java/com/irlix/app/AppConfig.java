@@ -1,32 +1,36 @@
 package com.irlix.app;
 
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Component;
 
+/**
+ * Класс AppConfig - конфигурация для приложения
+ * @autor Дмитрий Черников
+ */
 @Configuration
-//@ComponentScan(basePackages = "com.irlix") //чтобы найти любой @Component аннотированные классы
 public class AppConfig {
-    @Bean("myTestBean")
-    @Scope("prototype")
-    public TestBean testBean() {
-        return new TestBean();
+
+    /**
+     * Бин Sponge Bob
+     */
+    @Bean(name="spongeBob")
+    public Person spongeBob() {
+        return new Person("Sponge bob", 14);
     }
 
-    @Bean
-    public SpongeBob spongeBob() {
-        return new SpongeBob("Sponge bob", 14);
+    /**
+     * Бин Patrick
+     */
+    @Bean(name="patrick")
+    public Person patrick() {
+        return new Person("Patrick", 20);
     }
 
-    @Bean
-    public Patrick patrick() {
-        return new Patrick("Patrick", 20);
-    }
-
-    @Bean
-    public Squidward squidward() {
-        return new Squidward("Squidward", 50);
+    /**
+     * Бин Squidward
+     */
+    @Bean(name="squidward")
+    public Person squidward() {
+        return new Person("Squidward", 50);
     }
 }
