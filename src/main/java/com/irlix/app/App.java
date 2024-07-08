@@ -12,8 +12,6 @@ public class App
     public static void main( String[] args )
     {
         AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
-        //ctx.scan("com.irlix"); //чтобы найти любой @Component аннотированные классы из AppConfig и других
-        //ctx.refresh();
 
         Person patrick = ctx.getBean("patrick",Person.class);
         Person spongeBob = ctx.getBean("spongeBob",Person.class);
