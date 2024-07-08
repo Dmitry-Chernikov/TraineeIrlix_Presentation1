@@ -10,12 +10,13 @@
 
   <name>mvn-app</name>
   <!-- FIXME change it to the project's website -->
-  <url>http://www.example.com</url>
+  <url>lesson1</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>1.7</maven.compiler.source>
-    <maven.compiler.target>1.7</maven.compiler.target>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
+    <java.version>21</java.version>
   </properties>
 
   <dependencies>
@@ -48,24 +49,6 @@
     </dependency>
 
   </dependencies>
-
-  <repositories>
-    <repository>
-      <id>gitverse</id>
-      <url>https://gitverse.ru/api/packages/ваш_username_в_GitVerse/maven/</url>
-    </repository>
-  </repositories>
-
-  <distributionManagement>
-    <repository>
-      <id>gitverse</id>
-      <url>https://gitverse.ru/api/packages/ваш_username_в_GitVerse/maven/</url>
-    </repository>
-    <snapshotRepository>
-      <id>gitverse</id>
-      <url>https://gitverse.ru/api/packages/ваш_username_в_GitVerse/maven/</url>
-    </snapshotRepository>
-  </distributionManagement>
 
   <build>
     <pluginManagement><!-- lock down plugins versions to avoid using Maven defaults (may be moved to parent pom) -->
