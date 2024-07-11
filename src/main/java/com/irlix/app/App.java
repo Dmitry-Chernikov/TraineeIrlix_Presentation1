@@ -8,24 +8,14 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
  */
 public class App
 {
-
     public static void main( String[] args )
     {
-        AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
+        AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class); //инициализация контекста приложения
 
-        Fridge fridge = ctx.getBean("fridge", Fridge.class);
+        Hydra hydra = ctx.getBean("hydra", Hydra.class);  //получение гидры из контекста
 
-        Product milk = ctx.getBean("milk", Product.class);
-        Product kefir = ctx.getBean("kefir", Product.class);
-        Product oil  = ctx.getBean("sunflower_oil", Product.class);
-        Product cucumber= ctx.getBean("cucumber", Product.class);
+        System.out.println(hydra.toString());  //вывод гидры
 
-        fridge.addProduct(milk);
-        fridge.addProduct(kefir);
-        fridge.addProduct(oil);
-        fridge.addProduct(cucumber);
-
-        fridge.lookFridge();
-
+        ctx.close(); //закрытие контекста
     }
 }
