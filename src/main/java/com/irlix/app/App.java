@@ -13,7 +13,9 @@ public class App
     {
         AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
 
-        Hunter hunter = ctx.getBean("hunter", Hunter.class);
+        FactoryHunter creator = ctx.getBean("creator", FactoryHunter.class);
+
+        Hunter hunter = creator.createHunter(); // Вызов фабричного метода
 
         Animal frog= ctx.getBean("frog", Animal.class);
         hunter.setCurrentAnimal(frog);

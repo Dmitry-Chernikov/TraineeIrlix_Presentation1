@@ -24,8 +24,8 @@ public class AppConfig {
         return new Goose();
     }
 
-    @Bean("hunter")
-    public Hunter hummanHunter() {  //Охотник
-        return new Hunter();
+    @Bean("creator")
+    public FactoryHunter  factoryHunter() { //Создатель фабрики
+        return new FactoryHunter();
     }
 }
