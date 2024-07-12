@@ -1,11 +1,6 @@
 package com.irlix.app;
 
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.*;
-
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -15,19 +10,22 @@ import java.util.List;
 @Configuration //Конфигурация класс приложения.
 public class AppConfig {
 
-    @Bean("head")
+    @Bean("headList")
     @Scope("prototype")
     public List<Head> newListHeads(){ //Головы
-        List<Head> headList = new ArrayList<>(); // Список голов
-        headList.add(new Head(2,2));
-        headList.add(new Head(3,3));
-        headList.add(new Head(4,4));
-        return headList;
+        return List.of(new Head(2,2),
+                       new Head(3,3),
+                       new Head(4,4));
+    }
+
+    @Bean ("head")
+    @Scope("prototype")
+    public Head head(int quantityOfEyes, int quantityOfEars) {
+        return new Head(quantityOfEyes, quantityOfEars);
     }
 
     @Bean("hydra")
-    @Scope("singleton")
-    public Hydra newHydra(@Autowired List<Head> newListHeads){ //Гидра
-      return new Hydra("Морская",newListHeads);
+    public Hydra newHydra(){ //Гидра
+      return new Hydra("Морская",newListHeads());
     }
 }

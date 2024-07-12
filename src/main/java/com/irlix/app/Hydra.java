@@ -53,13 +53,7 @@ public class Hydra {
      * @return Список голов гидры в виде строки
      */
     @Override
-    public String toString() {
-        int i = 0;
-        StringBuilder res = new StringBuilder();
-        for (Head head : listOfHeads){
-            i++;
-            res.append(head.toString().substring(0, 4)).append(i).append(head.toString().substring(4)).append("\n");
-        }
-        return "Гидра{" + "\nИмя='" + name + '\'' + ", \nГоловы гидры:\n" +  res +'}';
+    public String toString() {;
+        return "Гидра{" + "\nИмя='" + name + '\'' + ", \nГоловы гидры:\n" +  listOfHeads +'}';
     }
 }

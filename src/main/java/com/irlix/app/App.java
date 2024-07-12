@@ -14,7 +14,7 @@ public class App
 
         Hydra hydra = ctx.getBean("hydra", Hydra.class);  //получение гидры из контекста
 
-        System.out.println(hydra.toString());  //вывод гидры
+        System.out.println(hydra);  //вывод гидры
 
         ctx.close(); //закрытие контекста
     }
