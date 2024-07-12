@@ -6,7 +6,7 @@ package com.irlix.app;
  * Класс Herbal описывает информацию о растительных продуктах
  */
 public class Herbal extends Product{
-    private String nameHеrbal; //   название дерева на котором собрали продукт
+    private String nameHerbal; //   название дерева на котором собрали продукт
 
     /** Конструктор создает объект класса Herbal
      * @param nameProduct - название продукта передаётся в конструктор класса Product
@@ -14,14 +14,18 @@ public class Herbal extends Product{
      */
     public Herbal(String nameProduct, String nameHerbal) {
         super(nameProduct);
-        this.nameHеrbal = nameHerbal;
+        this.nameHerbal = nameHerbal;
     }
 
-    public String getNameHеrbal() {
-        return nameHеrbal;
+    public String getNameHerbal() {
+        return nameHerbal;
     }
 
-    public void setNameHеrbal(String nameHеrbal) {
-        this.nameHеrbal = nameHеrbal;
+    public void setNameHerbal(String nameHerbal) {
+        this.nameHerbal = nameHerbal;
+    }
+
+    public String printInfo() {
+        return "Название продукта: " + getName() + "; " + "Название дерева: " + getNameHerbal();
     }
 }

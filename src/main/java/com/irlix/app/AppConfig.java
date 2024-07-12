@@ -12,25 +12,25 @@ import java.util.ArrayList;
 @Configuration
 public class AppConfig {
     @Bean("milk")
-    public Product Dairy1(){ //Молоко
+    public Dairy dairy1(){ //Молоко
         return new Dairy("Молоко", 3);
     }
     @Bean("kefir")
-    public Product Dairy2(){ //Молоко
+    public Dairy dairy2(){ //Молоко
         return new Dairy("Кефир", 3.2);
     }
 
     @Bean("sunflower_oil")
-    public Product Herbal1(){ //Подсолнечное масло
+    public Herbal Herbal1(){ //Подсолнечное масло
         return new Herbal("Растительное масло", "Подсолнух");
     }
     @Bean("cucumber")
-    public Product Herbal2(){ //Молоко
+    public Herbal herbal2(){ //Молоко
         return new Herbal("Огурцы", "Огурец");
     }
 
     @Bean("fridge")
-    public Fridge Fridge() {
+    public Fridge fridge() {
         return new Fridge("Stinol", 4);
     }
 }

@@ -47,14 +47,7 @@ public class Fridge {
     public void lookFridge(){
         System.out.println("Холодильник: " + this.model);
         for (Product product : this.products) {
-            if ( Dairy.class.equals(product.getClass()) ){ // если это молочная продукция
-                System.out.println(product.getName() +", процент жирности: "+ ((Dairy) product).getFatProcenage());  // то выводим информацию о продукте
-            }
-
-            if ( Herbal.class.equals(product.getClass()) ){ // если это растительная продукция
-                System.out.println(product.getName() +", название дерева: "+ ((Herbal) product).getNameHеrbal());  // то выводим информацию о продукте
-            }
-
+            System.out.println(product.printInfo());  // выводим информацию о продукте
         }
     }
 }

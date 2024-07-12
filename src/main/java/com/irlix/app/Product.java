@@ -3,9 +3,9 @@ package com.irlix.app;
 /**
  * @author : Dmitry Chernikov
  * @project : mvn-app
- * Класс Product содержит информацию о товаре.
+ * Абстрактный класс Product содержит информацию о товаре.
  */
-public class Product {
+public abstract class Product {
     private final String name; // Название товара.
 
     public Product(String name) {
@@ -15,4 +15,6 @@ public class Product {
     public String getName() {
         return name;
     }
+
+    public abstract  String printInfo();
 }

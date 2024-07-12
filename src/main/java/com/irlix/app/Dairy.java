@@ -23,4 +23,8 @@ public class Dairy extends Product {
     public void setFatProcenage(double fatProcenage) {
         this.fatProcenage = fatProcenage;
     }
+
+    public String printInfo() {
+        return "Название продукта: " + getName() + "; " + "Процент жирности: " + fatProcenage;
+    }
 }

@@ -15,10 +15,10 @@ public class App
 
         Fridge fridge = ctx.getBean("fridge", Fridge.class);
 
-        Product milk = ctx.getBean("milk", Product.class);
-        Product kefir = ctx.getBean("kefir", Product.class);
-        Product oil  = ctx.getBean("sunflower_oil", Product.class);
-        Product cucumber= ctx.getBean("cucumber", Product.class);
+        Dairy milk = ctx.getBean("milk", Dairy.class);
+        Dairy kefir = ctx.getBean("kefir", Dairy.class);
+        Herbal oil  = ctx.getBean("sunflower_oil", Herbal.class);
+        Herbal cucumber= ctx.getBean("cucumber", Herbal.class);
 
         fridge.addProduct(milk);
         fridge.addProduct(kefir);
