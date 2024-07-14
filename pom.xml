@@ -7,7 +7,7 @@
   <groupId>com.irlix.app</groupId>
   <artifactId>mvn-app</artifactId>
   <version>1.0-SNAPSHOT</version>
-  <name>lesson4</name>
+  <name>lesson6-annotation</name>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
