@@ -14,10 +14,10 @@ import java.io.IOException;
  */
 public class GameApp {
     public static void main(String[] args) throws IOException {
-        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(GameConfig.class);
-        GameService gameService = context.getBean(GameService.class);
-        gameService.startGame();
-        context.close();
+        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(GameConfig.class); //инициализируем контекст приложения
+        GameService gameService = context.getBean(GameService.class); //запускаем сервис игры
+        gameService.startGame(); //запускаем игру
+        context.close(); //закрываем контекст
     }
 
 }

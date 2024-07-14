@@ -13,6 +13,6 @@ import java.io.IOException;
 public interface GameService {
     void startGame() throws IOException;
     void makeMove(int row, int col);
-    boolean isGameOver();
+    boolean isWin(char player);
     void displayResult();
 }

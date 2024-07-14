@@ -17,49 +17,76 @@ import java.io.InputStreamReader;
  */
 @Component
 public class GameServiceImpl implements GameService {
-    private GameBoard gameBoard;
-    private char currentPlayer;
-    private boolean gameOver = false;
+    private GameBoard gameBoard; // игровая доска
+    private char currentPlayer; // текущий игрок
+    private boolean gameStop = false; // флаг окончания игры
 
+    /**
+     * Конструктор класса GameServiceImpl
+     * @param gameBoard доска игры
+     */
     @Autowired
     public GameServiceImpl(GameBoard gameBoard) {
         this.gameBoard = gameBoard;
         this.currentPlayer = 'O';
     }
 
+    /**
+     * Метод с бесконечным циклом, в котором реализован алгоритм игры
+     * @throws IOException исключение ввода-ввода при чтении из потока ввода
+     */
     @Override
     public void startGame() throws IOException{
-        gameBoard = new GameBoard();
-        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-        System.out.println("Игра началась!");
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in)); // чтение из потока ввода
+        System.out.println("Игра началась!"); // чтение из потока ввода
         System.out.println("Текущий игрок: " + currentPlayer);
         displayResult();
-        while (!gameOver) {
+
+        while (!gameStop) {
             System.out.println("Введите номер строки (от 0 до 2):");
             int row = Integer.parseInt(reader.readLine());
+
             System.out.println("Введите номер столбца (от 0 до 2):");
             int col = Integer.parseInt(reader.readLine());
-            makeMove(row, col);
-            displayResult();
-            if (isWin(currentPlayer)){
+
+            makeMove(row, col); // установить в массив Char[row][col] символ текущего игрока
+            displayResult(); // вывод заполнение игровой доски
+
+            if (isWin(currentPlayer)){ // если игрок выиграл
                 System.out.println("Игрок: " + currentPlayer + " выиграл!!!");
                 break;
             }
             setCurrentPlayer();
         }
-        gameBoard = null;
+
+        makeClear();
+        reader.close();
     }
 
+    /**
+     * Метод устанавливает в массив Char[row][col] символ текущего игрока
+     * @param row строка
+     * @param col столбец
+     */
     @Override
     public void makeMove(int row, int col) {
         gameBoard.getBoard()[row][col] = currentPlayer;
     }
 
-    @Override
-    public boolean isGameOver() {
-        return false;
+    /**
+     * Метод очищает массив Char[][]
+     */
+    public void makeClear() {
+        for (char[] row : gameBoard.getBoard()) {
+            for (char c : row) {
+                c =' ';
+            }
+        }
     }
 
+    /**
+     * Метод выводит заполнение игровой доски
+     */
     @Override
     public void displayResult() {
         System.out.println("*******");
@@ -71,6 +98,10 @@ public class GameServiceImpl implements GameService {
         }
         System.out.println("*******");
     }
+
+    /**
+     * Метод устанавливает текущего игрока
+     */
     public void setCurrentPlayer() {
         if (currentPlayer == 'X') {
             currentPlayer = 'O';
@@ -85,7 +116,13 @@ public class GameServiceImpl implements GameService {
 
     }
 
-    private boolean isWin(char player) {
+    /**
+     * Метод проверяет игровую доску для выявления выигрыша у игрока
+     * @param player текущий игрок
+     * @return флаг выигрыша у игрока
+     */
+    @Override
+    public boolean isWin(char player) {
         // Проверка строк
         for (int i = 0; i < 3; i++) {
             if (gameBoard.getBoard()[i][0] == player && gameBoard.getBoard()[i][1] == player && gameBoard.getBoard()[i][2] == player) {

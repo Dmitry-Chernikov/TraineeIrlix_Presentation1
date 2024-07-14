@@ -15,6 +15,8 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @ComponentScan("com.irlix")
 public class GameConfig {
+
+    /** Создаём объект GameBoard */
     @Bean
     public GameBoard gameBoard() {
         return new GameBoard();
